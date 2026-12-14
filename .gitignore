@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Instructor-provided data: do not publish without permission
+data/*.csv
+data/*.parquet
+data/*.xlsx
+
+# Generated artifacts and predictions
+models/*
+!models/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.joblib
+*.pkl
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
