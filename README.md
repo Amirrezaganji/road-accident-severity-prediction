@@ -1,32 +1,49 @@
-
 # Road Accident Severity Classification
 
-A university Data Mining project that applies exploratory data analysis and machine learning to classify road-accident severity using an instructor-provided dataset.
+An end-to-end Data Mining project that explores road accident data and applies machine learning techniques to predict accident severity.
 
-## Project overview
+> **Course project — Data Mining**
 
-The notebook follows an end-to-end classification workflow:
+## Overview
 
-- Exploratory data analysis (EDA), including missing values, duplicate rows, feature distributions, and correlations
-- Data cleaning and feature engineering
-- Feature selection using Mutual Information
-- Preprocessing of numerical, categorical, and boolean features
-- Training and comparison of Decision Tree, Random Forest, and K-Nearest Neighbors (KNN)
-- Model evaluation using accuracy, precision, recall, macro F1, weighted F1, and confusion matrices
-- Prediction on a held-out test set
+This project formulates road accident severity prediction as a multiclass classification problem. Using an instructor-provided dataset, the project explores accident-related features, prepares the data, selects informative features, and evaluates multiple machine learning classifiers.
 
-## Repository structure
+The main objective is to compare different classification approaches and identify a model that performs well across severity classes.
+
+## Project Workflow
+
+The notebook implements the following workflow:
+
+1. **Data Exploration** — inspect dataset structure, feature distributions, missing values, duplicate records, and correlations.
+2. **Data Preprocessing** — clean the data and prepare numerical, categorical, and boolean features.
+3. **Feature Engineering** — transform and prepare relevant input features for classification.
+4. **Feature Selection** — use Mutual Information to identify informative features.
+5. **Model Training** — train and compare multiple machine learning classifiers.
+6. **Model Evaluation** — assess performance using accuracy, precision, recall, F1-score, and confusion matrices.
+
+## Models Evaluated
+
+The following classifiers are implemented and compared:
+
+- Decision Tree
+- Random Forest
+- K-Nearest Neighbors (KNN)
+
+**Macro F1-score** is used as an important evaluation metric when comparing model performance across severity classes.
+
+## Repository Structure
 
 ```text
 road-accident-severity-prediction/
+│
+├── data/
+│   └── raw/
+│       ├── group_10_train.csv
+│       └── group_10_test.csv
+│
 ├── notebooks/
 │   └── accident_severity_analysis.ipynb
-├── data/
-│   └── (instructor-provided CSV files; not tracked by Git)
-├── models/
-│   └── (generated model artifacts; not tracked by Git)
-├── outputs/
-│   └── (generated prediction files; not tracked by Git)
+│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -34,75 +51,101 @@ road-accident-severity-prediction/
 
 ## Dataset
 
-The dataset was provided by the course instructor and is not included in this repository. The files may contain data subject to course or distribution restrictions, so they should not be uploaded publicly without explicit permission.
+The dataset was provided by the course instructor and contains the data used for training and evaluation.
 
-To run the notebook, obtain the files through the course and place these exact filenames in the `data/` directory:
+The target variable is `y`, which represents the accident severity class.
+
+The dataset files used by the notebook are:
 
 - `group_10_train.csv`
 - `group_10_test.csv`
 
-The target column is named `y`. The notebook treats it as a multiclass classification target; the meaning of the encoded class values should be interpreted using the course dataset documentation.
+**Note:** The dataset is subject to the course instructor's distribution policy. Please ensure that you have permission to share it publicly before redistributing these files.
 
-## Setup
+## Getting Started
 
-Python 3.10 or newer is recommended.
+### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Amirrezaganji/road-accident-severity-prediction.git
 cd road-accident-severity-prediction
+```
 
+### 2. Create a virtual environment
+
+```bash
 python -m venv .venv
 ```
 
 Activate the environment:
 
 **Windows (PowerShell):**
+
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
+
 ```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Launch Jupyter:
+### 4. Run the notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open `notebooks/accident_severity_analysis.ipynb` after placing the CSV files in `data/`.
+Open:
 
-## Validation results
+```text
+notebooks/accident_severity_analysis.ipynb
+```
 
-The notebook's validation split produced the following results:
+Make sure the dataset files are available in `data/raw/` before running the notebook.
+
+## Model Evaluation
+
+The following results were obtained on the validation split:
 
 | Model | Accuracy | Macro F1 | Weighted F1 |
-|---|---:|---:|---:|
+|:---|---:|---:|---:|
 | Decision Tree | 0.8094 | 0.6052 | 0.8314 |
 | Random Forest | 0.8578 | **0.7155** | 0.8678 |
 | KNN | **0.8819** | 0.7134 | **0.8800** |
 
-Random Forest was selected as the best model by macro F1, while KNN achieved the highest overall validation accuracy. This distinction is useful when evaluating a multiclass problem with imbalanced classes.
+Random Forest achieved the highest Macro F1-score among the evaluated models, while KNN achieved the highest validation accuracy.
 
-The recorded held-out test evaluation in the notebook reports:
+The notebook also reports the following held-out test results for the selected Random Forest model:
 
-- Accuracy: 0.86
-- Macro F1: 0.71
-- Weighted F1: 0.87
+| Metric | Score |
+|:---|---:|
+| Accuracy | 0.86 |
+| Macro F1-score | 0.71 |
+| Weighted F1-score | 0.87 |
 
-These values are reproduced from the notebook outputs and may vary if the data, environment, or implementation changes.
+These results are based on the recorded notebook outputs and may vary depending on the data and execution environment.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
 
 ## Notes
 
-- The notebook is the primary source of the implementation.
-- Model artifacts and prediction CSV files are generated locally and are excluded from version control.
-- Dataset files are intentionally excluded; only publish them if you have permission.
-
+- The Jupyter Notebook contains the main project implementation and analysis.
+- Model evaluation results are reported based on the notebook outputs.
+- The dataset is instructor-provided and subject to its distribution policy.
+- This project was developed as part of a university Data Mining course.
