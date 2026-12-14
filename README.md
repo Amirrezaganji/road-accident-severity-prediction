@@ -1,3 +1,4 @@
+
 # Road Accident Severity Classification
 
 A university Data Mining project that applies exploratory data analysis and machine learning to classify road-accident severity using an instructor-provided dataset.
@@ -104,3 +105,4 @@ These values are reproduced from the notebook outputs and may vary if the data, 
 - The notebook is the primary source of the implementation.
 - Model artifacts and prediction CSV files are generated locally and are excluded from version control.
 - Dataset files are intentionally excluded; only publish them if you have permission.
+
